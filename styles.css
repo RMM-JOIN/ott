@@ -50,3 +50,9 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 @media(max-height:480px) and (orientation:landscape){
  .hero-content{padding-bottom:20px}.hero h1{font-size:clamp(36px,9vh,64px);margin:8px 0}.hero-description{margin-bottom:14px}
 }
+.preorder{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.preorder form{display:flex;justify-content:center}
+.preorder .button{min-width:180px}
+.preordered{background:#30d15826;color:#7ee29a;border-radius:999px;padding:12px 26px;font-size:15px;font-weight:600}
+.preorder-note{margin:0;font-size:12px;color:#aeaeb2}
+@media(max-width:600px){.preorder{align-items:stretch}.preorder .button{width:100%}}

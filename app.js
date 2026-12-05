@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
-import { getDatabase, ref, push, get, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import { getDatabase, ref, push, get, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const firebaseConfig = {
@@ -21,6 +21,9 @@ const db = getDatabase(app);
 const TITLE_ID = "loveriya";
 const RENTAL_MS = 48 * 60 * 60 * 1000;
 let activeRental = null;
+let preordered = false;
+let stopPreorderWatch = null;
+const PAYMENT_BUTTON_ID = "pl_U8KIJ3XKs5hvER";
 const provider = new GoogleAuthProvider();
 
 const $ = id => document.getElementById(id);
@@ -37,6 +40,15 @@ function notice(title, text, action) {
 // One button: Google decides whether this is a new account or an existing one.
 onAuthStateChanged(auth, async u => {
   user = u;
+  preordered = false;
+  if (stopPreorderWatch) { stopPreorderWatch(); stopPreorderWatch = null; }
+  renderPreorder();
+  if (u) {
+    // Live check: updates by itself the moment the server records the payment.
+    stopPreorderWatch = onValue(ref(db, `users/${u.uid}/preorders/${TITLE_ID}`),
+      snap => { const now = snap.exists(); if (now !== preordered) { preordered = now; renderPreorder(); } },
+      () => {});
+  }
   activeRental = u ? await loadRental(u.uid) : null;
   updateRentButton();
   const btn = $('accountBtn');
@@ -105,3 +117,30 @@ $('rentBtn').onclick = () => {
 };
 $('moreBtn').onclick = () => notice('LOVERIYA', 'More details about this title are coming soon.');
 $('closeNotice').onclick = () => $('noticeDialog').close();
+
+function renderPreorder() {
+  const box = $('preorderBox');
+  box.innerHTML = '';
+  if (!user) {
+    const b = document.createElement('button');
+    b.className = 'button button-glass'; b.textContent = 'Pre-order';
+    b.onclick = () => $('accountBtn').click();
+    box.appendChild(b);
+  } else if (preordered) {
+    const d = document.createElement('div');
+    d.className = 'preordered'; d.textContent = '\u2713 Pre-ordered';
+    box.appendChild(d);
+  } else {
+    const form = document.createElement('form');
+    const sc = document.createElement('script');
+    sc.src = 'https://checkout.razorpay.com/v1/payment-button.js';
+    sc.setAttribute('data-payment_button_id', PAYMENT_BUTTON_ID);
+    sc.async = true;
+    form.appendChild(sc);
+    const note = document.createElement('p');
+    note.className = 'preorder-note';
+    note.textContent = 'Pay with this email so we can find your order: ' + (user.email || '');
+    box.append(form, note);
+  }
+}
+renderPreorder();
