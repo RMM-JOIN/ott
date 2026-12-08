@@ -19,11 +19,9 @@ isSupported().then(ok => { if (ok) getAnalytics(app); }).catch(() => {});
 const auth = getAuth(app);
 const db = getDatabase(app);
 const TITLE_ID = "loveriya";
-const RENTAL_MS = 48 * 60 * 60 * 1000;
-let activeRental = null;
 let preordered = false;
 let stopPreorderWatch = null;
-const PAYMENT_BUTTON_ID = "pl_U8KIJ3XKs5hvER";
+const PAYMENT_URL = "https://imjo.in/jGs73c"; // pre-order payment page (opens in a new tab)
 const provider = new GoogleAuthProvider();
 
 const $ = id => document.getElementById(id);
@@ -49,8 +47,6 @@ onAuthStateChanged(auth, async u => {
       snap => { const now = snap.exists(); if (now !== preordered) { preordered = now; renderPreorder(); } },
       () => {});
   }
-  activeRental = u ? await loadRental(u.uid) : null;
-  updateRentButton();
   const btn = $('accountBtn');
   if (u) {
     const name = (u.displayName || u.email || 'Account').split(' ')[0];
@@ -81,66 +77,70 @@ $('accountBtn').onclick = async () => {
   }
 };
 
-async function loadRental(uid) {
-  try {
-    const snap = await get(ref(db, `users/${uid}/purchases`));
-    let best = null;
-    snap.forEach(c => {
-      const p = c.val();
-      if (p.titleId === TITLE_ID && p.expiresAt > Date.now() && (!best || p.expiresAt > best.expiresAt)) best = p;
-    });
-    return best;
-  } catch (e) { return null; }
+function setInfoLang(l) {
+  const hi = l === 'hi';
+  $('infoTextEn').hidden = hi; $('infoTextHi').hidden = !hi;
+  $('infoEn').classList.toggle('active', !hi); $('infoHi').classList.toggle('active', hi);
 }
-
-function updateRentButton() {
-  $('rentBtn').textContent = activeRental ? 'Rented' : 'Rent now';
-}
-
-$('rentBtn').onclick = () => {
-  if (!user) return $('accountBtn').click();
-  if (activeRental) {
-    return notice('You have LOVERIYA', 'Available until ' + new Date(activeRental.expiresAt).toLocaleString() + '.');
-  }
-  notice('Rent LOVERIYA', 'Payments are not connected yet, so this saves a test rental to your account for 48 hours.', {
-    label: 'Rent',
-    run: async () => {
-      const rental = { titleId: TITLE_ID, title: 'LOVERIYA', rentedAt: serverTimestamp(), expiresAt: Date.now() + RENTAL_MS };
-      try {
-        await push(ref(db, `users/${user.uid}/purchases`), rental);
-        activeRental = await loadRental(user.uid);
-        updateRentButton();
-        notice('Rented', 'LOVERIYA is saved to your account.');
-      } catch (e) { notice('Could not save', 'Please check your database rules and try again.'); }
-    }
-  });
-};
-$('moreBtn').onclick = () => notice('LOVERIYA', 'More details about this title are coming soon.');
+$('infoEn').onclick = () => setInfoLang('en');
+$('infoHi').onclick = () => setInfoLang('hi');
+$('moreBtn').onclick = () => $('infoDialog').showModal();
+$('closeInfo').onclick = () => $('infoDialog').close();
+// Tap outside the popup to close it.
+$('infoDialog').addEventListener('click', e => {
+  if (e.target !== e.currentTarget) return;
+  const r = e.currentTarget.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close();
+});
 $('closeNotice').onclick = () => $('noticeDialog').close();
 
 function renderPreorder() {
   const box = $('preorderBox');
+  if (!box) return;
   box.innerHTML = '';
-  if (!user) {
-    const b = document.createElement('button');
-    b.className = 'button button-glass'; b.textContent = 'Pre-order';
-    b.onclick = () => $('accountBtn').click();
-    box.appendChild(b);
-  } else if (preordered) {
+  if (preordered) {
     const d = document.createElement('div');
-    d.className = 'preordered'; d.textContent = '\u2713 Pre-ordered';
+    d.className = 'preordered';
+    d.textContent = '✓ Pre-ordered';
     box.appendChild(d);
-  } else {
-    const form = document.createElement('form');
-    const sc = document.createElement('script');
-    sc.src = 'https://checkout.razorpay.com/v1/payment-button.js';
-    sc.setAttribute('data-payment_button_id', PAYMENT_BUTTON_ID);
-    sc.async = true;
-    form.appendChild(sc);
+    return;
+  }
+  const pay = document.createElement('a');
+  pay.className = 'button button-light';
+  pay.id = 'paymentLink';
+  pay.href = PAYMENT_URL;
+  pay.target = '_blank';
+  pay.rel = 'noopener noreferrer';
+  pay.textContent = 'Continue to Payment';
+  box.appendChild(pay);
+  const hint = document.createElement('p');
+  hint.className = 'preorder-note';
+  hint.textContent = 'The payment page opens in a new tab.';
+  box.appendChild(hint);
+  if (user && user.email) {
     const note = document.createElement('p');
     note.className = 'preorder-note';
-    note.textContent = 'Pay with this email so we can find your order: ' + (user.email || '');
-    box.append(form, note);
+    note.textContent = 'Signed in as ' + user.email;
+    box.appendChild(note);
   }
 }
+$('preorderBtn').onclick = () => {
+  renderPreorder();
+  $('preorderDialog').showModal();
+};
+$('closePreorder').onclick = () => $('preorderDialog').close();
+
+const TRAILER_EMBED = 'https://www.youtube-nocookie.com/embed/t4KFNbTADpw?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+$('playTrailerBtn').onclick = () => {
+  $('trailerFrame').src = TRAILER_EMBED;
+  $('trailerDialog').showModal();
+};
+function closeTrailer() {
+  $('trailerDialog').close();
+  $('trailerFrame').src = 'about:blank';
+}
+$('closeTrailer').onclick = closeTrailer;
+$('trailerDialog').addEventListener('click', e => {
+  if (e.target === $('trailerDialog')) closeTrailer();
+});
 renderPreorder();

@@ -7,7 +7,7 @@ button,a{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none
 .account-btn{background:#ffffff26;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-size:13px;font-weight:600;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:background .2s}
 .account-btn:hover{background:#ffffff40}
 .hero{position:relative;height:100vh;height:100dvh;min-height:520px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;text-align:center}
-.hero-image{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=2200&q=90") center/cover;animation:zoom 14s ease-out forwards}
+.hero-preview{position:absolute;inset:0;overflow:hidden;background:#090909}.hero-preview iframe{position:absolute;left:50%;top:50%;width:120vw;height:67.5vw;min-width:100%;min-height:100%;transform:translate(-50%,-50%);border:0;pointer-events:none}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(0deg,#000 0%,#000c 28%,#0000 62%),linear-gradient(#0006,transparent 30%)}
 .hero-content{position:relative;z-index:1;padding:0 24px 12vh;max-width:760px;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:3px;color:#d1d1d6}
@@ -28,7 +28,7 @@ footer{padding:22px;text-align:center;font-size:11px;color:#86868b;background:#0
 @keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @media(max-width:600px){.wordmark span{display:none}.hero-content{padding-bottom:9vh}.hero-description{font-size:15px}}
-@media(prefers-reduced-motion:reduce){.hero-image,.hero-content{animation:none}}
+@media(prefers-reduced-motion:reduce){.hero-content{animation:none}}
 
 .account-btn{display:flex;align-items:center;gap:8px}.avatar{width:22px;height:22px;border-radius:50%;object-fit:cover}
 
@@ -40,7 +40,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 @media(max-width:600px){
  .header{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
- .hero-image{background-position:60% center}
+ .hero-preview iframe{width:177.78vh;height:100vh;min-width:100%;min-height:100%}
  .hero-content{width:100%;padding:0 20px calc(7vh + env(safe-area-inset-bottom))}
  .hero h1{font-size:clamp(40px,13.5vw,72px);letter-spacing:.04em}
  .hero-actions{flex-direction:column;align-items:stretch;gap:10px}
@@ -51,8 +51,52 @@ footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
  .hero-content{padding-bottom:20px}.hero h1{font-size:clamp(36px,9vh,64px);margin:8px 0}.hero-description{margin-bottom:14px}
 }
 .preorder{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.preorder form{display:flex;justify-content:center}
+a.button{display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .preorder .button{min-width:180px}
 .preordered{background:#30d15826;color:#7ee29a;border-radius:999px;padding:12px 26px;font-size:15px;font-weight:600}
 .preorder-note{margin:0;font-size:12px;color:#aeaeb2}
 @media(max-width:600px){.preorder{align-items:stretch}.preorder .button{width:100%}}
+
+.about{background:#000;padding:90px 24px 70px;border-top:1px solid #ffffff14}
+.about-inner{max-width:680px;margin:0 auto;text-align:center}
+.lang-toggle{display:inline-flex;gap:4px;margin:18px 0 26px;padding:4px;border-radius:999px;background:#ffffff1a}
+.lang-btn{border:0;border-radius:999px;padding:8px 20px;min-height:38px;font-size:13px;font-weight:600;background:transparent;color:#d1d1d6;transition:background .2s,color .2s}
+.lang-btn.active{background:#f5f5f7;color:#000}
+.about-text[hidden]{display:none}
+.about-text h2{font-size:clamp(26px,5vw,38px);font-weight:800;margin:0 0 18px;letter-spacing:.01em}
+.about-text p{font-size:16px;line-height:1.75;color:#aeaeb2;margin:0 0 14px}
+@media(max-width:600px){.about{padding:64px 20px 50px}.about-text p{font-size:15px}}
+
+/* Hide scrollbars on PC and mobile (scrolling still works) */
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* More info popup */
+.info-dialog{width:min(520px,calc(100% - 28px));text-align:left}
+.info-dialog h2{font-size:30px;font-weight:800;letter-spacing:.06em;margin:8px 0 0}
+.info-dialog .lang-toggle{margin:16px 0 18px}
+.info-dialog h3{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#86868b;margin:22px 0 8px}
+.info-dialog p{font-size:14.5px;line-height:1.7;color:#d1d1d6;margin:0}
+.info-dialog strong{color:#fff}
+.info-text[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600;background:#ffffff1a;color:#d1d1d6}
+.chip-rating{background:#f5f5f7;color:#000}
+.info-text[lang="hi"] h3,.about-text[lang="hi"] h2{letter-spacing:0}
+@media(max-width:600px){.info-dialog{width:calc(100% - 32px);padding:26px 20px}.info-dialog h2{font-size:26px}}
+
+/* Trailer and pre-order experiences */
+.preorder-dialog{max-width:440px}
+.preorder-dialog .preorder{margin-top:22px}
+.trailer-dialog{padding:0;border:0;border-radius:0;background:#000;color:#fff;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;overflow:hidden}
+.trailer-dialog::backdrop{background:#000}
+.trailer-player{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
+.trailer-player iframe{width:100%;height:100%;border:0}
+.trailer-close{z-index:2;position:fixed;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));background:#ffffff30;backdrop-filter:blur(12px)}
+@media(max-width:700px) and (orientation:portrait){
+ .trailer-player iframe{position:absolute;width:100dvh;height:100vw;max-width:none;max-height:none;transform:rotate(90deg);transform-origin:center}
+}
+@media(max-width:600px){
+ .hero-preview iframe{width:177.78vh;height:100vh}
+ .preorder-dialog{width:calc(100% - 28px);padding:28px 18px}
+}
