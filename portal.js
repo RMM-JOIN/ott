@@ -1,0 +1,8 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+const firebaseConfig={apiKey:"AIzaSyBc85QTyc4ywUucn7av4Pop3tgo4ZPcocE",authDomain:"rmusicandmovies-903e0.firebaseapp.com",databaseURL:"https://rmusicandmovies-903e0-default-rtdb.firebaseio.com",projectId:"rmusicandmovies-903e0",storageBucket:"rmusicandmovies-903e0.firebasestorage.app",messagingSenderId:"54973536280",appId:"1:54973536280:web:4da8d8e24ac9c85c4a0b6d",measurementId:"G-WLF54925ZE"};
+const auth=getAuth(initializeApp(firebaseConfig)),provider=new GoogleAuthProvider(),btn=document.getElementById('accountBtn');let currentUser=null;
+function paint(){btn.replaceChildren();if(currentUser){if(currentUser.photoURL){const img=document.createElement('img');img.src=currentUser.photoURL;img.className='avatar';img.alt='';btn.append(img)}btn.append(document.createTextNode((currentUser.displayName||currentUser.email||'Account').split(' ')[0]+' · Sign out'))}else btn.textContent='Sign In'}
+onAuthStateChanged(auth,u=>{currentUser=u;paint()});
+async function account(){if(currentUser){if(confirm('Sign out of AAR TV?'))await signOut(auth);return}try{await signInWithPopup(auth,provider)}catch(e){alert(e.code==='auth/unauthorized-domain'?'This website domain must first be authorised in Firebase Authentication.':'Could not sign in. Please try again.')}}
+btn.addEventListener('click',account);document.getElementById('heroSignIn').addEventListener('click',account);

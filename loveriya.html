@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000">
+<title>AAR TV — LOVERIYA</title>
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+ <a class="wordmark" href="#"><img class="mark" src="logo.png" alt=""><span>AAR TV</span></a>
+ <button class="account-btn" id="accountBtn">Sign In</button>
+</header>
+<main>
+ <section class="hero">
+  <div class="hero-preview" aria-hidden="true">
+   <iframe src="https://www.youtube-nocookie.com/embed/t4KFNbTADpw?autoplay=1&mute=1&controls=0&loop=1&playlist=t4KFNbTADpw&playsinline=1&rel=0&modestbranding=1" title="LOVERIYA trailer preview" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1"></iframe>
+  </div><div class="hero-shade"></div>
+  <div class="hero-content">
+   <div class="eyebrow">COMING SOON</div>
+   <h1>LOVERIYA</h1>
+   <p class="hero-description">Watch the official trailer of LOVERIYA.</p>
+   <div class="hero-actions">
+    <button class="button button-light" id="playTrailerBtn" type="button"><span aria-hidden="true">▶</span> See the trailer</button>
+    <button class="button button-glass" id="moreBtn" type="button">More info</button>
+   </div>
+   <div class="preorder"><button class="button button-glass" id="preorderBtn" type="button">Pre-order</button></div>
+  </div>
+ </section>
+ <section class="about" id="about">
+  <div class="about-inner">
+   <div class="kicker">ABOUT</div>
+   <div class="lang-toggle" role="group" aria-label="Language">
+    <button class="lang-btn active" id="langEn" type="button">English</button>
+    <button class="lang-btn" id="langHi" type="button">हिंदी</button>
+   </div>
+   <div class="about-text" id="aboutEn" lang="en">
+    <h2>About AAR TV</h2>
+    <p>AAR TV is a home for original stories and music, made to be watched and heard anytime, anywhere. Discover original stories, pre-order upcoming releases and enjoy new titles like LOVERIYA, only on AAR TV.</p>
+    <p>Simple to use, and built for people who love good cinema and great music.</p>
+   </div>
+   <div class="about-text" id="aboutHi" lang="hi" hidden>
+    <h2>AAR TV के बारे में</h2>
+    <p>AAR TV नई कहानियों और संगीत का एक अपना ठिकाना है, जिसे आप कभी भी, कहीं भी देख और सुन सकते हैं। आने वाली रिलीज़ को प्री-ऑर्डर करें और LOVERIYA जैसी नई कहानियों का मज़ा लें, सिर्फ़ AAR TV पर।</p>
+    <p>इस्तेमाल में आसान, रेंट करना आसान, और उन सबके लिए जो अच्छी फ़िल्मों और बढ़िया संगीत से प्यार करते हैं।</p>
+   </div>
+  </div>
+ </section>
+</main>
+<footer><span>© 2026 AAR TV</span></footer>
+<dialog id="noticeDialog" class="notice-dialog"><button class="close" id="closeNotice" aria-label="Close">×</button><div class="kicker">AAR TV</div><h2 id="noticeTitle"></h2><p id="noticeText"></p><button class="button button-light" id="noticeOk">OK</button></dialog>
+<dialog id="infoDialog" class="notice-dialog info-dialog" aria-labelledby="infoTitle">
+ <button class="close" id="closeInfo" aria-label="Close">×</button>
+ <div class="kicker">AAR TV</div>
+ <h2 id="infoTitle">LOVERIYA</h2>
+ <div class="lang-toggle" role="group" aria-label="Language">
+  <button class="lang-btn active" id="infoEn" type="button">English</button>
+  <button class="lang-btn" id="infoHi" type="button">हिंदी</button>
+ </div>
+ <div class="info-text" id="infoTextEn" lang="en">
+  <div class="chips"><span class="chip chip-rating">U/A 13+</span><span class="chip">Social Drama</span><span class="chip">Comedy</span><span class="chip">Family</span></div>
+  <h3>Story</h3>
+  <p>A respected village Pandit speaks out against the dowry system at every opportunity, preaching that marriage without dowry is the only right way. But the irony is that his own son, unable to find a match without dowry and stuck with endless delays in his marriage, keeps getting tangled up in love affairs. The clash between what the Pandit preaches and what actually happens at home brings laughter, emotion and a mirror to society. Dowry is the central theme, and the journey continues.</p>
+  <h3>Maturity rating</h3>
+  <p><strong>U/A 13+</strong>. Mild romantic scenes and a serious discussion of a social issue. No obscenity or violence.</p>
+ </div>
+ <div class="info-text" id="infoTextHi" lang="hi" hidden>
+  <div class="chips"><span class="chip chip-rating">U/A 13+</span><span class="chip">सामाजिक ड्रामा</span><span class="chip">कॉमेडी</span><span class="chip">फैमिली</span></div>
+  <h3>कहानी</h3>
+  <p>गाँव के सम्मानित पंडित जी हर मंच पर दहेज प्रथा के खिलाफ भाषण देते हैं और पूरी दुनिया को समझाते हैं कि बिना दहेज की शादी ही सही रास्ता है। लेकिन विडंबना ये है कि उनका अपना बेटा बिना दहेज के रिश्ता न मिलने और शादी में लगातार देरी की वजह से आए दिन प्यार के चक्कर में फँसता रहता है। उपदेश और असलियत के बीच की इस टकराहट से हँसी, भावनाएँ और समाज का आईना सामने आता है। दहेज प्रथा इस कहानी का मुख्य विषय है, और ये सफ़र आगे भी जारी रहेगा।</p>
+  <h3>मैच्योरिटी रेटिंग</h3>
+  <p><strong>U/A 13+</strong>। हल्के रोमांटिक दृश्य और एक सामाजिक मुद्दे पर गंभीर चर्चा। कोई अश्लीलता या हिंसा नहीं।</p>
+ </div>
+</dialog>
+<dialog id="trailerDialog" class="trailer-dialog" aria-label="LOVERIYA trailer">
+ <button class="close trailer-close" id="closeTrailer" aria-label="Close trailer">×</button>
+ <div class="trailer-player">
+  <iframe id="trailerFrame" src="about:blank" title="LOVERIYA official trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+ </div>
+</dialog>
+<dialog id="preorderDialog" class="notice-dialog preorder-dialog" aria-labelledby="preorderTitle">
+ <button class="close" id="closePreorder" aria-label="Close">×</button>
+ <div class="kicker">AAR TV</div>
+ <h2 id="preorderTitle">Pre-order LOVERIYA</h2>
+ <p>Complete your pre-order on our payment page.</p>
+ <div id="preorderBox" class="preorder"></div>
+</dialog>
+<script>
+(function(){
+ var en=document.getElementById('aboutEn'),hi=document.getElementById('aboutHi'),be=document.getElementById('langEn'),bh=document.getElementById('langHi');
+ function set(l){var h=l==='hi';en.hidden=h;hi.hidden=!h;be.classList.toggle('active',!h);bh.classList.toggle('active',h);}
+ be.onclick=function(){set('en')};bh.onclick=function(){set('hi')};
+})();
+</script>
+<script type="module" src="app.js"></script>
+</body></html>
