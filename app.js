@@ -130,7 +130,7 @@ $('preorderBtn').onclick = () => {
 };
 $('closePreorder').onclick = () => $('preorderDialog').close();
 
-const TRAILER_EMBED = 'https://www.youtube-nocookie.com/embed/t4KFNbTADpw?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+const TRAILER_EMBED = 'https://www.youtube-nocookie.com/embed/eqOImjOmwW4?autoplay=1&rel=0&modestbranding=1&playsinline=1';
 $('playTrailerBtn').onclick = () => {
   $('trailerFrame').src = TRAILER_EMBED;
   $('trailerDialog').showModal();
