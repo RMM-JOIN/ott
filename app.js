@@ -21,7 +21,7 @@ const db = getDatabase(app);
 const TITLE_ID = "loveriya";
 let preordered = false;
 let stopPreorderWatch = null;
-const PAYMENT_URL = "https://imjo.in/jGs73c"; // pre-order payment page (opens in a new tab)
+const PAYMENT_URL = "https://payments.cashfree.com/forms/loveriya"; // pre-order payment page (opens in a new tab)
 const provider = new GoogleAuthProvider();
 
 const $ = id => document.getElementById(id);
