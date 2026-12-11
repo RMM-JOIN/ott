@@ -7,7 +7,7 @@ const validId = /^[\w-]{1,80}$/.test(id || '');
 const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0 });
 const purchaseBranch = paymentConfig.mode === 'production' ? 'aarPurchases' : 'aarSandboxPurchases';
 let content, user, owned = false, busy = false, checking = false, orderId, unsubscribe, authRevision = 0;
-let cashfreeScript;
+let cashfreeScript, pendingUsesForm = null;
 
 function secureURL(value) {
   try {
@@ -198,6 +198,13 @@ $('checkout').onclick = async () => {
       const linkedPhone = (user.phoneNumber || '').replace(/^\+91/, '');
       $('phone').value = /^[6-9]\d{9}$/.test(linkedPhone) ? linkedPhone : '';
       $('purchasePrice').textContent = 'Purchase — ' + money.format(content.priceMinor / 100);
+      const usesForm = pendingUsesForm ?? Boolean(content.paymentFormURL);
+      $('phone').required = !usesForm;
+      $('phone').hidden = usesForm;
+      document.querySelector('label[for=phone]').hidden = $('phone').hidden;
+      $('checkoutHelp').textContent = usesForm
+        ? 'Use your sign-in email on the payment form. Studio will verify your booking before playback opens.'
+        : 'Cashfree uses the email from your Google sign-in.';
       $('purchaseDialog').showModal();
       return;
     }
@@ -224,6 +231,17 @@ $('purchaseForm').onsubmit = async event => {
     if (revision !== authRevision || owned) return;
     if (result.status === 'paid') return markPurchased();
     orderId = result.orderId;
+    if (result.formURL && result.mode === paymentConfig.mode) {
+      const form = secureURL(result.formURL);
+      if (!form) throw new Error('Invalid payment form.');
+      $('bookingRef').value = orderId;
+      $('bookingEmail').textContent = account.email;
+      $('bookingAmount').textContent = money.format(result.amountMinor / 100);
+      $('openForm').href = form.href;
+      $('formDialog').showModal();
+      status('Awaiting Studio verification. Keep your booking reference.');
+      return;
+    }
     if (!result.paymentSessionId) return status('Payment pending');
     if (result.mode !== paymentConfig.mode) throw new Error('The payment environment could not be verified.');
     if (result.amountMinor !== displayedPrice &&
@@ -268,8 +286,10 @@ onAuthStateChanged(auth, async account => {
   const revision = ++authRevision;
   unsubscribe?.();
   if ($('trailerDialog').open) $('trailerDialog').close();
+  if ($('formDialog').open) $('formDialog').close();
   if ($('purchaseDialog').open) $('purchaseDialog').close();
   user = account;
+  pendingUsesForm = null;
   owned = busy = checking = false;
   orderId = null;
   status('');
@@ -285,6 +305,7 @@ onAuthStateChanged(auth, async account => {
     if (result.purchased) return markPurchased();
     if (result.orderId) {
       orderId = result.orderId;
+      pendingUsesForm = result.usesForm;
       const returned = new URLSearchParams(location.search).get('order') === orderId;
       await verify(account, revision, returned ? 3 : 0);
     }

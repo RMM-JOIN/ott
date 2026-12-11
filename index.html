@@ -9,19 +9,20 @@
 </head>
 <body class="portal-page">
 <header class="header portal-header"><a class="wordmark" href="index.html"><img class="mark" src="logo.png" alt=""><span>AAR TV</span></a><nav class="top-nav"><a href="#shows">Explore</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></nav><button class="account-btn" id="accountBtn">Sign In</button></header>
-<main><p id="catalogStatus" role="status" style="text-align:center"></p>
+<main>
 <div id="introExperience">
 <section class="portal-hero"><div class="portal-glow"></div><div class="portal-copy"><div class="eyebrow">R MUSIC &amp; MOVIES PRESENTS</div><h1>Stories worth<br><span>watching.</span></h1><p>AAR TV is an OTT entertainment platform under R Music &amp; Movies. Discover original movies, web series and music — all in one place.</p><div class="hero-actions"><a class="button button-light" href="#shows">Explore titles <span>→</span></a><button class="button button-glass" id="heroSignIn">Sign in to AAR TV</button></div><div class="portal-note">A new home for Indian stories.</div></div><div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-glass"><img src="logo.png" alt=""><span>AAR TV</span><small>R MUSIC &amp; MOVIES</small></div></div></section>
-<section class="catalog" id="shows"><div class="section-heading"><div><div class="kicker">NOW SHOWING ON AAR TV</div><h2>Explore stories</h2></div><span class="catalog-count">02 TITLES</span></div>
+<section class="catalog" id="shows"><div class="section-heading"><div><div class="kicker">NOW SHOWING ON AAR TV</div><h2>Explore stories</h2></div><span class="catalog-count"></span></div>
+<p id="catalogStatus" role="status">Loading titles…</p>
 <div class="title-grid" id="catalogGrid"></div>
 </section>
 <section class="platform-about"><div class="kicker">THE AAR TV EXPERIENCE</div><h2>Entertainment, with a home of its own.</h2><p>AAR TV is an OTT platform operated under R Music &amp; Movies, created to bring movies, web series and live entertainment together. Titles and availability may vary as the platform grows.</p></section>
 </div>
 <section class="streaming-app" id="streamingApp" hidden>
- <section class="stream-hero">
-  <img class="stream-hero-image" src="loveriya-cover.webp" alt="LOVERIYA film cover">
+ <section class="stream-hero" hidden>
+  <img class="stream-hero-image" alt="">
   <div class="stream-hero-overlay"></div>
-  <div class="stream-hero-copy"><div class="eyebrow">AAR TV ORIGINAL · FEATURED</div><h1>LOVERIYA</h1><p>A story of love, laughter and the side effects of dowry. Watch the trailer or explore the title.</p><div class="stream-actions"><a class="button button-light" href="loveriya.html"><span>▶</span> View title</a><a class="button button-glass" href="loveriya.html#about">More info</a></div></div>
+  <div class="stream-hero-copy"><div class="eyebrow">AAR TV ORIGINAL · FEATURED</div><h1></h1><p></p><div class="stream-actions"><a class="button button-light"><span>▶</span> View title</a><a class="button button-glass">More info</a></div></div>
  </section>
  <section class="stream-rows">
  <div class="stream-row"><div class="stream-row-head"><h2>From us</h2></div><div class="poster-track" id="published"></div></div>
@@ -34,6 +35,6 @@
 </main>
 <footer class="portal-footer"><div class="footer-brand"><img src="logo.png" alt=""><span>AAR TV</span></div><span>© 2026 AAR TV · A platform under R Music &amp; Movies</span><div class="footer-links"><a href="terms.html">Terms &amp; Conditions</a><a href="refund.html">Refund Policy</a><a href="mailto:rmusicandmovies295@gmail.com">Contact</a></div></footer>
 <button class="help-launch" id="helpLaunch" aria-label="Open AAR TV help assistant">✦ <span>Help</span></button>
-<aside class="help-panel" id="helpPanel" aria-label="AAR TV Help Assistant" hidden><div class="help-head"><div><b>AAR Help Assistant</b><small>Platform support</small></div><button id="helpClose" aria-label="Close help">×</button></div><div class="help-messages" id="helpMessages"><div class="assistant-msg">Hi! I can help with sign-in, watching titles, payments, and refunds. What do you need help with?</div></div><div class="quick-questions"><button data-q="How do I watch LOVERIYA?">Watch a title</button><button data-q="I have a payment issue">Payment help</button><button data-q="What is the refund policy?">Refund policy</button></div><form id="helpForm" class="help-form"><input id="helpInput" placeholder="Ask a question…" autocomplete="off" required><button type="submit" aria-label="Send">➤</button></form><div class="help-foot">For unresolved issues: <a href="mailto:rmusicandmovies295@gmail.com">email support</a></div></aside>
-<script type="module" src="catalog.js"></script><script type="module" src="portal.js"></script><script src="help.js" defer></script>
+<aside class="help-panel" id="helpPanel" aria-label="AAR TV Help Assistant" hidden><div class="help-head"><div><b>AAR Help Assistant</b><small>Platform support</small></div><button id="helpClose" aria-label="Close help">×</button></div><div class="help-messages" id="helpMessages"><div class="assistant-msg">Hi! I can help with sign-in, watching titles, payments, and refunds. What do you need help with?</div></div><div class="quick-questions"><button data-q="How do I watch a title?">Watch a title</button><button data-q="I have a payment issue">Payment help</button><button data-q="What is the refund policy?">Refund policy</button></div><form id="helpForm" class="help-form"><input id="helpInput" placeholder="Ask a question…" autocomplete="off" required><button type="submit" aria-label="Send">➤</button></form><div class="help-foot">For unresolved issues: <a href="mailto:rmusicandmovies295@gmail.com">email support</a></div></aside>
+<script type="module" src="catalog.js?v=live-catalog-2"></script><script type="module" src="portal.js"></script><script src="help.js" defer></script>
 </body></html>
