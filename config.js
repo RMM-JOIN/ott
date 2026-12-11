@@ -9,4 +9,4 @@ export const firebaseConfig = {
   "measurementId": "G-Z550WP8LZJ"
 };
 
-export const paymentConfig = { workerURL: "https://aar-tv-payments.rmusicandmovies295.workers.dev", mode: "production" };
+export const paymentConfig = { workerURL: "https://aar-tv-payments-production.rmusicandmovies295.workers.dev", mode: "production" };

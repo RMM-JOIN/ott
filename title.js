@@ -19,7 +19,9 @@ function secureURL(value) {
 }
 
 function player(url, preview = false) {
-  const candidate = url.hostname === 'youtu.be' ? url.pathname.slice(1)
+  const candidate = url.origin === 'https://www.youtube-nocookie.com'
+    ? /^\/embed\/([A-Za-z0-9_-]{11})\/?$/.exec(url.pathname)?.[1]
+    : url.hostname === 'youtu.be' ? url.pathname.slice(1)
     : ['www.youtube.com', 'youtube.com', 'm.youtube.com'].includes(url.hostname)
       ? url.searchParams.get('v') || url.pathname.split('/')[2] : null;
   const youtube = /^[\w-]{11}$/.test(candidate || '');
@@ -27,6 +29,8 @@ function player(url, preview = false) {
   if (youtube) {
     element.src = 'https://www.youtube-nocookie.com/embed/' + candidate + '?autoplay=1&rel=0' +
       (preview ? '&mute=1&controls=0&loop=1&playlist=' + candidate : '');
+    element.title = 'YouTube video player';
+    element.referrerPolicy = 'strict-origin-when-cross-origin';
     element.allow = 'autoplay; encrypted-media; fullscreen';
     element.allowFullscreen = true;
     return element;
