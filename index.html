@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000">
+<title>AAR TV — Stories worth watching</title>
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
+</head>
+<body class="portal-page">
+<header class="header portal-header"><a class="wordmark" href="index.html"><img class="mark" src="logo.png" alt=""><span>AAR TV</span></a><nav class="top-nav"><a href="#shows">Explore</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></nav><button class="account-btn" id="accountBtn">Sign In</button></header>
+<main><p id="catalogStatus" role="status" style="text-align:center"></p>
+<div id="introExperience">
+<section class="portal-hero"><div class="portal-glow"></div><div class="portal-copy"><div class="eyebrow">R MUSIC &amp; MOVIES PRESENTS</div><h1>Stories worth<br><span>watching.</span></h1><p>AAR TV is an OTT entertainment platform under R Music &amp; Movies. Discover original movies, web series and music — all in one place.</p><div class="hero-actions"><a class="button button-light" href="#shows">Explore titles <span>→</span></a><button class="button button-glass" id="heroSignIn">Sign in to AAR TV</button></div><div class="portal-note">A new home for Indian stories.</div></div><div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-glass"><img src="logo.png" alt=""><span>AAR TV</span><small>R MUSIC &amp; MOVIES</small></div></div></section>
+<section class="catalog" id="shows"><div class="section-heading"><div><div class="kicker">NOW SHOWING ON AAR TV</div><h2>Explore stories</h2></div><span class="catalog-count">02 TITLES</span></div>
+<div class="title-grid" id="catalogGrid"></div>
+</section>
+<section class="platform-about"><div class="kicker">THE AAR TV EXPERIENCE</div><h2>Entertainment, with a home of its own.</h2><p>AAR TV is an OTT platform operated under R Music &amp; Movies, created to bring movies, web series and live entertainment together. Titles and availability may vary as the platform grows.</p></section>
+</div>
+<section class="streaming-app" id="streamingApp" hidden>
+ <section class="stream-hero">
+  <img class="stream-hero-image" src="loveriya-cover.webp" alt="LOVERIYA film cover">
+  <div class="stream-hero-overlay"></div>
+  <div class="stream-hero-copy"><div class="eyebrow">AAR TV ORIGINAL · FEATURED</div><h1>LOVERIYA</h1><p>A story of love, laughter and the side effects of dowry. Watch the trailer or explore the title.</p><div class="stream-actions"><a class="button button-light" href="loveriya.html"><span>▶</span> View title</a><a class="button button-glass" href="loveriya.html#about">More info</a></div></div>
+ </section>
+ <section class="stream-rows">
+ <div class="stream-row"><div class="stream-row-head"><h2>From us</h2></div><div class="poster-track" id="published"></div></div>
+ <div class="stream-row"><div class="stream-row-head"><h2>Continue watching</h2></div><div class="poster-track" id="continue"></div></div>
+ <div class="stream-row"><div class="stream-row-head"><h2>Upcoming</h2></div><div class="poster-track" id="upcoming"></div></div>
+ </section>
+</section>
+<section class="mission" id="mission"><div class="kicker">OUR GOAL</div><h2>Stories that break stereotypes.</h2><p class="mission-lead">Entertainment can change the way we see each other. Our stories are made to question old thinking and stop societal stereotypes.</p>
+<div class="mission-list"><div class="mission-item"><span class="mission-num">01</span><h3>R Music &amp; Movies</h3><p>Creating films, series and music that challenge social stereotypes and start honest conversations.</p></div><div class="mission-item"><span class="mission-num">02</span><h3>AAR TV</h3><p>A home for stories that show people as they really are, free from labels, bias and outdated social norms.</p></div></div></section>
+</main>
+<footer class="portal-footer"><div class="footer-brand"><img src="logo.png" alt=""><span>AAR TV</span></div><span>© 2026 AAR TV · A platform under R Music &amp; Movies</span><div class="footer-links"><a href="terms.html">Terms &amp; Conditions</a><a href="refund.html">Refund Policy</a><a href="mailto:rmusicandmovies295@gmail.com">Contact</a></div></footer>
+<button class="help-launch" id="helpLaunch" aria-label="Open AAR TV help assistant">✦ <span>Help</span></button>
+<aside class="help-panel" id="helpPanel" aria-label="AAR TV Help Assistant" hidden><div class="help-head"><div><b>AAR Help Assistant</b><small>Platform support</small></div><button id="helpClose" aria-label="Close help">×</button></div><div class="help-messages" id="helpMessages"><div class="assistant-msg">Hi! I can help with sign-in, watching titles, payments, and refunds. What do you need help with?</div></div><div class="quick-questions"><button data-q="How do I watch LOVERIYA?">Watch a title</button><button data-q="I have a payment issue">Payment help</button><button data-q="What is the refund policy?">Refund policy</button></div><form id="helpForm" class="help-form"><input id="helpInput" placeholder="Ask a question…" autocomplete="off" required><button type="submit" aria-label="Send">➤</button></form><div class="help-foot">For unresolved issues: <a href="mailto:rmusicandmovies295@gmail.com">email support</a></div></aside>
+<script type="module" src="catalog.js"></script><script type="module" src="portal.js"></script><script src="help.js" defer></script>
+</body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000">
+<title>AAR TV — Title</title>
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+ <a class="wordmark" href="index.html"><img class="mark" src="logo.png" alt=""><span>AAR TV</span></a>
+ <button class="account-btn" id="accountBtn">Sign In</button>
+</header>
+<main><section class="hero" id="titleHero" style="background-size:cover;background-position:center"><div class="hero-preview" id="preview"></div><div class="hero-shade"></div><div class="hero-content"><div class="eyebrow" id="state">AAR TV ORIGINAL</div><h1 id="name">Loading…</h1><p class="hero-description" id="description"></p><div class="hero-actions"><button class="button button-light" id="playTrailerBtn" hidden>▶ See the trailer</button><button class="button button-glass" id="moreBtn">More info</button></div><div class="preorder"><button class="button button-glass" id="checkout" hidden>Purchase</button> <button class="button button-glass" id="checkPayment" hidden>Check payment</button></div><p id="status" role="status"></p></div></section><section class="about" id="about"><div class="about-inner"><div class="kicker">ABOUT</div><div class="chips" id="metadata"></div><div class="about-text"><h2>Story</h2><p id="story"></p><p id="availability"></p></div></div></section></main>
+<footer><span>© 2026 AAR TV</span></footer>
+<dialog id="trailerDialog" class="trailer-dialog"><button class="close trailer-close" id="closeTrailer" aria-label="Close">×</button><div class="trailer-player" id="player"></div><div class="hero-actions" id="episodes"></div></dialog><dialog class="purchase-dialog" id="purchaseDialog"><form id="purchaseForm"><h2 id="purchasePrice">Purchase</h2><p>Cashfree uses the email from your Google sign-in.</p><label for="phone">Indian mobile number for Cashfree</label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="10" required><div class="hero-actions"><button class="button button-light" type="submit">Continue to Cashfree</button><button class="button button-glass" type="button" id="cancelPurchase">Cancel</button></div></form></dialog><script type="module" src="title.js"></script></body></html>
